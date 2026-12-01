@@ -33,6 +33,17 @@ Never invent a value. Leave blanks and list them.
 - Deadlines: inward before vessel arrival/discharge; outward before vessel departure. Warn if close or past.
 Show the user a compact summary table plus a list of problems and blanks. Get missing values from the user.
 
+## Outward manifest (departure from Indonesia)
+Use this in addition to Steps 1-2 when the direction is Outward.
+- Scope: port of loading is an Indonesian port; the shipper is normally the Indonesian exporter.
+- Extra inputs: vessel ETD and the shipping line's cut-off; for each house B/L the export declaration (PEB) number/date and export approval (NPE) number/date if available; for transshipment cargo, the inward BC 1.1 number/date and post/sub-post it arrived under.
+- Grouping: list export cargo and transshipment cargo as separate posts.
+- Checks: each container on the house B/L is covered by an NPE (or is transshipment with a BC 1.1 reference); packages and weight match the PEB; master B/L number and container list agreed with the shipping line's outward manifest.
+- Deadline: must be sent before the vessel departs (aim for before vessel cut-off). Warn if ETD is within 24 hours; if the vessel has already sailed, stop and tell the user a late filing / correction needs the customs office.
+- Filing: same NVOCC screens as inward (Step 3), choosing Outward on the first form. Read the live form for outward-specific fields (port of loading, departure date, PEB/NPE references) and map them from the table.
+- Result: report the acceptance response or rejection reason from Riwayat; log PEB/NPE references in the CSV.
+If PEB/NPE data is missing, list which house B/Ls lack it and ask the user before filling.
+
 ## Step 3 - Fill CEISA (built-in browser)
 1. Open https://portal.beacukai.go.id. If not logged in, ask the user to log in themselves (never type passwords or OTPs).
 2. Go to Manifes Online -> NVOCC. If the NVOCC menu is missing, stop and tell the user (access not activated; raise a CEISA Care ticket under User - Pemberian Akun / Akun - Role).
@@ -49,7 +60,7 @@ Read the live form (read_page) before filling; map extracted fields to the actua
 ## Step 5 - Result and record
 - Open Riwayat and report the response: BC 1.1 number and date (inward) or acceptance response (outward), or the rejection reason.
 - On rejection: explain the cause (usually a master B/L / container / voyage mismatch with the shipping line's manifest), propose the fix, and resend only with approval. Post-send corrections go through Ajukan Redress, also only with approval.
-- Save a filing log file (CSV) per vessel: house B/L no., containers, status, BC 1.1 no./date, timestamp, and send it to the user.
+- Save a filing log file (CSV) per vessel: direction, house B/L no., containers, status, BC 1.1 no./date, PEB/NPE (outward), timestamp, and send it to the user.
 
 ## Rules
 - Never submit, amend or cancel anything in CEISA without explicit user approval for that action.

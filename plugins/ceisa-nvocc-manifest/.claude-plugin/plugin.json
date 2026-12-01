@@ -1,6 +1,6 @@
 {
   "name": "ceisa-nvocc-manifest",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "File NVOCC house B/L manifests (inward or outward) in Indonesia's CEISA 4.0 portal from B/L PDFs: extract, validate, fill the NVOCC form, and send only after user approval.",
   "author": {
     "name": "SHUFS Shipping"

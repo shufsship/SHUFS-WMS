@@ -8,7 +8,7 @@
       "name": "ceisa-nvocc-manifest",
       "source": "./plugins/ceisa-nvocc-manifest",
       "description": "File NVOCC house B/L manifests in Indonesia's CEISA 4.0 portal from B/L PDFs.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }
